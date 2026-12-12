@@ -22,8 +22,11 @@ Compatibility with other models or firmware versions is not assumed.
 | Vendor trigger callback and LED Binder interface | Identified in firmware DEX metadata |
 | Additional lighting effect identifiers | Identified in model-specific configuration; hardware behaviour untested |
 | Arbitrary RGB, brightness and custom sequences | Under investigation |
-| Access from an ordinary Android app | Not yet tested |
-| ADB-free operation after installation | Design goal, not yet demonstrated |
+| Rear LED preview from an ordinary Android app UID | Confirmed using `/system/bin/service` in PyDroid; no ADB invocation |
+| Native in-process Java/Kotlin Binder access | Not yet tested |
+| Trigger detection under an ordinary application UID | Not yet tested |
+| ADB-free LED preview | Demonstrated; repeat with privileged services stopped and after reboot pending |
+| Fully ADB-free toolkit | Design goal; trigger backend still under investigation |
 
 ## Documentation
 
