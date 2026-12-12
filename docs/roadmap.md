@@ -2,7 +2,7 @@
 
 ## Milestone 1: native proof of concept
 
-Build a small Android application with a foreground event logger, explicit LED preview/start/stop actions, and clear errors. Attempt the vendor service through the app's own process. Test hidden API availability and Binder access separately; absence of an explicit permission check does not imply that SELinux or service-manager policy permits access. Test normal KeyEvent and accessibility delivery before attempting the vendor callback. Do not claim success based on shell privileges.
+Build a small Android application with a foreground event logger, explicit LED preview/start/stop actions, and clear errors. The ordinary-UID PyDroid subprocess test has already succeeded for LED preview. Use `/system/bin/service` as the initial LED backend, then investigate direct in-process Binder access independently. Attempt the vendor trigger service through the app's own process. Test hidden API availability and Binder access separately; absence of an explicit permission check does not imply that SELinux or service-manager policy permits access. Test normal KeyEvent and accessibility delivery before attempting the vendor callback. Do not claim success based on shell privileges.
 
 Acceptance criteria: visible LED result and F7/F8 events recorded under the app UID; report each feature independently. If successful, repeat with ADB disconnected and Shizuku stopped, then after a reboot. If blocked, record the exact exception and investigate supported persistent permissions. Shizuku is an optional fallback only if independently accepted.
 
