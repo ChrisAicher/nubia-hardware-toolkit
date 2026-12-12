@@ -83,7 +83,17 @@ The observed scene JSON (version 7) contains a scene list, enable flags and a `d
 
 ## Custom effects
 
-Firmware metadata confirms `com.android.server.colorfullight.utils.LightEffectController` with methods including `parseEffectConfig`, `executeLightEffectLoop`, `checkCustomLightEffect`, `startOrRestart` and `stop`. Type 201 is defined in the lighting XML. The actual sequence grammar, timing units, limits and device-specific compatibility require further analysis and hardware tests.
+Firmware metadata confirms `com.android.server.colorfullight.utils.LightEffectController` with methods including `parseEffectConfig`, `executeLightEffectLoop`, `checkCustomLightEffect`, `startOrRestart` and `stop`. Type 201 is defined in the lighting XML. Further DEX instruction inspection of `services.jar` (LightEffectController) and the official APK (SettingsConfig) establishes the following:
+
+- Preview sequences are read from `Settings.Global` key `scene_type_config_PREVIEW`. Named scenes use `scene_type_config_<SCENE>`.
+- `parseEffectConfig` splits a comma-separated sequence into `TTT_N` entries. The effect code is trimmed and must be three characters long. N is parsed as a decimal Java long and multiplied by 500 to obtain the delay in milliseconds.
+- `replaceMiddleThreeChars` replaces only characters 2–4 (zero-based) of the eight-character base code. The location and colour remain unchanged.
+- `executeLightEffectLoop` converts each resulting code from hexadecimal, dispatches it to the old/new lighting driver interface, and sleeps for the specified delay. This is system-side sequencing, not direct arbitrary RGB control.
+- The APK's `SettingsConfig.saveScenePreviewTypeConfig` writes the same global setting via `Settings.Global.putString`.
+
+Example inferred from bytecode (not yet hardware-tested): store `002_4,003_8` in `scene_type_config_PREVIEW`, then activate `04201001` via preview transaction 2. Expected sequence: constant red for 2 s followed by breathing red for 4 s. The preview should be stopped and the original setting restored after testing.
+
+The normal application UID has been verified for preview Binder calls only; writing the global sequence setting ordinarily requires WRITE_SECURE_SETTINGS or equivalent privileges. Sequence duration bounds, loop behaviour on the physical device, and a fully ADB-independent configuration path remain unverified.
 
 ## Ordinary application UID test
 
