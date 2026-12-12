@@ -1,0 +1,86 @@
+# Rear illumination
+
+## Evidence and scope
+
+The operator confirmed the `ColorfulLightService` Binder preview commands on a Z2571N running Android 16. The protocol metadata below was independently checked against the model-specific `P830F01` lighting assets in the official lighting APK and DEX class/field metadata in the extracted framework. Vendor binaries are not distributed. The app package is `cn.nubia.colorfullight`.
+
+## Binder interface
+
+Service: `ColorfulLightService`  
+Interface descriptor: `com.zte.hardware.IColorfulLightManager`
+
+All listed methods return a boolean. Transaction identifiers are firmware-specific, not stable Android API contracts.
+
+| Transaction | Method | Argument types in order |
+|---:|---|---|
+| 1 | `requestColorfulLight` | int |
+| 2 | `previewColorfulLight` | boolean, String |
+| 3 | `setShoulderConfig` | String |
+| 4 | `applySceneColorfulLight` | String, boolean |
+| 5 | `notifySceneConfig` | String |
+| 6 | `setAudioColor` | int, int, int |
+
+Only transaction 2 has been confirmed on physical hardware so far. The semantics of the other transactions and caller restrictions must be investigated before invoking them. A successful Binder response does not itself prove a visible hardware effect.
+
+## Preview test
+
+```sh
+export ANDROID_SERIAL=127.0.0.1:5555
+adb shell service call ColorfulLightService 2 i32 1 s16 04002001
+adb shell service call ColorfulLightService 2 i32 1 s16 04002006
+adb shell service call ColorfulLightService 2 i32 1 s16 04003001
+adb shell service call ColorfulLightService 2 i32 0 s16 04002001
+```
+
+These select constant red, constant cyan, breathing red and exit preview, respectively. They are shell-UID tests, not evidence that an unprivileged application can access the service.
+
+## Configuration
+
+The observed preset format is `LLTTTCCC`: two location characters, three effect characters, three colour characters. Location `04` is named `EYE`. Example: `04002001` selects constant red. The complete format of custom effects is not yet established.
+
+### Effect catalogue
+
+| ID | Vendor identifier | Availability |
+|---|---|---|
+| 001 | AUDIO_REACTIVE | Game/sound palette |
+| 002 | CONSTANT | Game/sound palette; hardware tested |
+| 003 | BREATH | Game/sound palette; hardware tested |
+| 004 | FLASH | Game/sound palette |
+| 005 | ALTERNATE | Defined, not in game/sound palette |
+| 006 | FLOW | Defined, not in game/sound palette |
+| 007 | RIPPLE | Defined, not in game/sound palette |
+| 008 | ECHO | Defined, not in game/sound palette |
+| 009 | JUMP | Defined, not in game/sound palette |
+| 00a | STROBE | Game/sound palette |
+| 00b | CYCLE_FLASH | Defined, not in game/sound palette |
+| 101 | STEADY | Defined, not in game/sound palette |
+| 102 | PULSE | Defined, not in game/sound palette |
+| 103 | RHYTHM | Defined, not in game/sound palette |
+| 104 | FLASHING | Defined, not in game/sound palette |
+| 201 | CONFIG | Listed for calls, talking and alarm; absent from game/sound palette |
+
+Definitions are not proof of hardware support. Test unknown effects individually with a stop control and conservative timing; avoid rapidly flashing effects around anyone sensitive to them.
+
+### Default palette
+
+| ID | UI RGB | Driver RGB |
+|---|---|---|
+| 001 | FF5A4D | FF0000 |
+| 002 | FF9B4F | FF4500 |
+| 003 | FFD980 | FF6F11 |
+| 004 | E8EDFF | FFFFFF |
+| 005 | A9FF4D | 7FFF00 |
+| 006 | 54E4FF | 00FFFF |
+| 007 | F0B6FF | FF7493 |
+
+The vendor XML also defines UI entries 008, 009, 00a and 00b. Their driver mappings have not been established. Arbitrary RGB and brightness remain untested.
+
+## Global settings
+
+Relevant keys: `switch_main_lamp_enable`, `smart_illuminate_enabled`, `lighting_color_game`, `lighting_config_game`, `lighting_game_ui_json`, `lighting_scene_config_json`, `lighting_scene_config_json_version`.
+
+The observed scene JSON (version 7) contains a scene list, enable flags and a `driver_color` array. The operator's manual sound-scene change altered the configuration from `04001006` to `04002001`. Do not overwrite this JSON without a backup and explicit restoration procedure.
+
+## Custom effects
+
+Firmware metadata confirms `com.android.server.colorfullight.utils.LightEffectController` with methods including `parseEffectConfig`, `executeLightEffectLoop`, `checkCustomLightEffect`, `startOrRestart` and `stop`. Type 201 is defined in the lighting XML. The actual sequence grammar, timing units, limits and device-specific compatibility require further analysis and hardware tests.

@@ -30,6 +30,7 @@ Compatibility with other models or firmware versions is not assumed.
 - [Lighting protocol and effect catalogue](docs/lighting.md)
 - [Shoulder trigger investigation](docs/triggers.md)
 - [Architecture and test roadmap](docs/roadmap.md)
+- [Related projects and prior art](docs/related-work.md)
 
 The `tools/led-preview.sh` script is a development-only reference test. It uses ADB explicitly and is not intended as the runtime architecture of the application.
 

@@ -1,0 +1,17 @@
+*.apk
+*.aab
+*.jar
+*.dex
+*.vdex
+*.odex
+*.img
+*.tar.gz
+*.zip
+*.log
+local.properties
+.gradle/
+**/build/
+.idea/
+*.jks
+*.keystore
+.env
