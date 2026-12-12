@@ -20,13 +20,25 @@ Compatibility with other models or firmware versions is not assumed.
 | Android keyboard mapping | Confirmed from device key layout |
 | Rear LED preview, preset colours and effects | Confirmed on hardware via Binder calls from ADB shell |
 | Vendor trigger callback and LED Binder interface | Identified in firmware DEX metadata |
-| Additional lighting effect identifiers | Identified in model-specific configuration; hardware behaviour untested |
+| Lighting effect catalogue | 16 discovered; 5 working in reported preset tests, 11 unsuccessful with the tested invocation |
 | Arbitrary RGB, brightness and custom sequences | Under investigation |
 | Rear LED preview from an ordinary Android app UID | Confirmed using `/system/bin/service` in PyDroid; no ADB invocation |
 | Native in-process Java/Kotlin Binder access | Not yet tested |
 | Trigger detection under an ordinary application UID | Not yet tested |
 | ADB-free LED preview | Demonstrated; repeat with privileged services stopped and after reboot pending |
 | Fully ADB-free toolkit | Design goal; trigger backend still under investigation |
+
+## Python controller
+
+[`tools/led_controller.py`](tools/led_controller.py) runs directly in PyDroid or Termux using Python 3.10+ and the standard library. It invokes Android's `/system/bin/service` without ADB or Shizuku.
+
+```sh
+python led_controller.py                 # Cycle through known colours
+python led_controller.py --effects       # Test working effects
+python led_controller.py --all-effects   # Include failed/experimental effects
+```
+
+Effect tests include flashing and strobe presets. The `X_` prefix marks effects that failed with the currently tested invocation method on Z2571N, not effects that are necessarily unsupported by the hardware. All discovered effect IDs remain available in the enum.
 
 ## Documentation
 
