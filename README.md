@@ -1,0 +1,42 @@
+# Nubia Hardware Toolkit
+
+> **Under construction / experimental research.** This is an early reverse-engineering project, not a finished Android application.
+
+An independent investigation of Nubia shoulder triggers, rear RGB illumination and undocumented lighting effects, with the aim of building a native Android controller that requires neither root nor a permanently running ADB or Shizuku service.
+
+## Device under investigation
+
+- Model identifier: `Z2571N`
+- Android 16 (API 36)
+- Vendor lighting configuration: `P830F01` (matches observed settings)
+
+Compatibility with other models or firmware versions is not assumed.
+
+## Current status
+
+| Feature | Evidence |
+|---|---|
+| F7/F8 trigger press and release | Confirmed on hardware via ADB shell |
+| Android keyboard mapping | Confirmed from device key layout |
+| Rear LED preview, preset colours and effects | Confirmed on hardware via Binder calls from ADB shell |
+| Vendor trigger callback and LED Binder interface | Identified in firmware DEX metadata |
+| Additional lighting effect identifiers | Identified in model-specific configuration; hardware behaviour untested |
+| Arbitrary RGB, brightness and custom sequences | Under investigation |
+| Access from an ordinary Android app | Not yet tested |
+| ADB-free operation after installation | Design goal, not yet demonstrated |
+
+## Documentation
+
+- [Lighting protocol and effect catalogue](docs/lighting.md)
+- [Shoulder trigger investigation](docs/triggers.md)
+- [Architecture and test roadmap](docs/roadmap.md)
+
+The `tools/led-preview.sh` script is a development-only reference test. It uses ADB explicitly and is not intended as the runtime architecture of the application.
+
+## Development principles
+
+Prefer public Android APIs where possible. Test direct vendor Binder access under an ordinary application UID before considering a one-time permission grant or an optional Shizuku backend. Detect unsupported firmware and report access failures rather than silently falling back to privileged commands. No root requirement, internet dependency, or always-running ADB connection is intended for the final application.
+
+Only original source code and independently written technical findings belong in this repository. Do not commit extracted vendor APKs, framework JARs, firmware images, personal logs or credentials. This project is unofficial and is not affiliated with Nubia or ZTE.
+
+No application build or release is provided yet. Licensing is to be selected by the repository owner before publishing an open-source release.
