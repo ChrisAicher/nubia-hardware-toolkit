@@ -32,7 +32,7 @@ adb shell service call ColorfulLightService 2 i32 1 s16 04003001
 adb shell service call ColorfulLightService 2 i32 0 s16 04002001
 ```
 
-These select constant red, constant cyan, breathing red and exit preview, respectively. They are shell-UID tests, not evidence that an unprivileged application can access the service.
+These select constant red, constant cyan, breathing red and exit preview, respectively. These initial tests used the ADB shell UID. A subsequent test established access from a normal application UID (see below).
 
 ## Configuration
 
@@ -84,3 +84,18 @@ The observed scene JSON (version 7) contains a scene list, enable flags and a `d
 ## Custom effects
 
 Firmware metadata confirms `com.android.server.colorfullight.utils.LightEffectController` with methods including `parseEffectConfig`, `executeLightEffectLoop`, `checkCustomLightEffect`, `startOrRestart` and `stop`. Type 201 is defined in the lighting XML. The actual sequence grammar, timing units, limits and device-specific compatibility require further analysis and hardware tests.
+
+## Ordinary application UID test
+
+The operator executed the following commands directly in the PyDroid terminal, without an ADB shell, `su`, or a Shizuku command wrapper:
+
+```sh
+id
+/system/bin/service call ColorfulLightService 2 i32 1 s16 04002001
+/system/bin/service call ColorfulLightService 2 i32 0 s16 04002001
+/system/bin/service call ColorfulLightService 2 i32 0 s16 04002002
+```
+
+The identity reported was an ordinary application UID (not root or shell). Each call returned `Parcel( 00000000 00000001 )`, consistent with a successful Binder reply and boolean true. The operator confirmed visible LED operation. The third command is a preview-stop request, not a test of orange illumination.
+
+This confirms that a native executable launched under the PyDroid application UID can invoke the preview transaction successfully. A standalone application can investigate the same subprocess approach without an ADB runtime dependency. Direct in-process Java/Kotlin Binder access, operation with ADB and Shizuku explicitly stopped, persistence across reboot and compatibility across app SELinux domains remain to be tested. No claim is made about the other five transactions.
