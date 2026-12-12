@@ -40,26 +40,26 @@ The observed preset format is `LLTTTCCC`: two location characters, three effect 
 
 ### Effect catalogue
 
-| ID | Vendor identifier | Availability |
+| ID | Vendor identifier | Preview test on Z2571N |
 |---|---|---|
-| 001 | AUDIO_REACTIVE | Game/sound palette |
-| 002 | CONSTANT | Game/sound palette; hardware tested |
-| 003 | BREATH | Game/sound palette; hardware tested |
-| 004 | FLASH | Game/sound palette |
-| 005 | ALTERNATE | Defined, not in game/sound palette |
-| 006 | FLOW | Defined, not in game/sound palette |
-| 007 | RIPPLE | Defined, not in game/sound palette |
-| 008 | ECHO | Defined, not in game/sound palette |
-| 009 | JUMP | Defined, not in game/sound palette |
-| 00a | STROBE | Game/sound palette |
-| 00b | CYCLE_FLASH | Defined, not in game/sound palette |
-| 101 | STEADY | Defined, not in game/sound palette |
-| 102 | PULSE | Defined, not in game/sound palette |
-| 103 | RHYTHM | Defined, not in game/sound palette |
-| 104 | FLASHING | Defined, not in game/sound palette |
-| 201 | CONFIG | Listed for calls, talking and alarm; absent from game/sound palette |
+| 001 | AUDIO_REACTIVE | Works (operator report) |
+| 002 | CONSTANT | Works (operator report) |
+| 003 | BREATH | Works (operator report) |
+| 004 | FLASH | Works (operator report) |
+| 005 | ALTERNATE | Did not work with simple preset preview |
+| 006 | FLOW | Did not work with simple preset preview |
+| 007 | RIPPLE | Did not work with simple preset preview |
+| 008 | ECHO | Did not work with simple preset preview |
+| 009 | JUMP | Did not work with simple preset preview |
+| 00a | STROBE | Works (operator report) |
+| 00b | CYCLE_FLASH | Did not work with simple preset preview |
+| 101 | STEADY | Did not work with simple preset preview |
+| 102 | PULSE | Did not work with simple preset preview |
+| 103 | RHYTHM | Did not work with simple preset preview |
+| 104 | FLASHING | Did not work with simple preset preview |
+| 201 | CONFIG | Simple preset preview did not work; custom sequence format untested |
 
-Definitions are not proof of hardware support. Test unknown effects individually with a stop control and conservative timing; avoid rapidly flashing effects around anyone sensitive to them.
+The operator tested the 16 enumerated effects via transaction 2 using the Python/PyDroid preset test. Effects 005 and above did not work, except 00a (STROBE); the lower four are treated as working based on this report. Exact visual behaviour and per-effect return values were not separately recorded. This matches the five IDs exposed in the gaming UI. Negative results are specific to the tested preset format, location 04 and firmware; they do not prove that the effect engine or other invocation formats cannot support these effects. In particular, type 201 requires further investigation. Avoid repeated strobe testing around anyone sensitive to flashing lights.
 
 ### Default palette
 
@@ -73,7 +73,7 @@ Definitions are not proof of hardware support. Test unknown effects individually
 | 006 | 54E4FF | 00FFFF |
 | 007 | F0B6FF | FF7493 |
 
-The vendor XML also defines UI entries 008, 009, 00a and 00b. Their driver mappings have not been established. Arbitrary RGB and brightness remain untested.
+The operator verified colour 000 as off, and reported no working colours above 008 in exploratory preview tests. The result for 008 itself was not explicitly recorded. The vendor XML also defines UI entries 008, 009, 00a and 00b; their driver mappings have not been established. Arbitrary RGB and brightness remain untested.
 
 ## Global settings
 
