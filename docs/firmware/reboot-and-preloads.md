@@ -1,0 +1,42 @@
+# Overnight reboots and preloaded applications
+
+Device: Nubia Z2571N (Android 16). Observation dates: 14–15 December 2026.
+
+## Observations
+
+Two overnight reboots were reported around 02:01 local time on consecutive days. Android reported `reboot,userrequested`; an OTA-related reboot was also present in boot history. Earlier shutdown-checkpoint analysis attributed reboot requests to `com.zte.zdmdaemon`. That attribution is a prior investigation result, not independently reproduced from a published checkpoint here.
+
+PackageManager metadata collected following the second reboot showed the following:
+
+| Package | APK directory | Installer | Recorded first install / last update |
+|---|---|---|---|
+| `com.zte.zapphub` | `/system/priv-app/ZTEStore_abroad` | null | 15 Dec 2026, 02:02:09 |
+| `com.zte.gamecenter` | `/system/priv-app/ZTEGameCenter_abroad` | null | 15 Dec 2026, 02:02:09 |
+| `com.instagram.android` | `/system/preloadapp/instagram` | null | 15 Dec 2026, 02:02:10 |
+| `com.facebook.appmanager` | `/system/app/facebook-appmanager` | `com.facebook.system` | 14 Dec 2026, 02:02:46 |
+| `com.facebook.services` | `/system/priv-app/facebook-services` | `com.facebook.system` | 1970 epoch-era timestamp |
+| `com.facebook.system` | `/system/priv-app/facebook-installer` | `com.facebook.system` | 1970 epoch-era timestamp |
+
+The first three timestamps match the post-reboot period closely. AppHub and Game Center appeared in an earlier package dump, so their later timestamps cannot by themselves establish that they were previously absent. Epoch-era timestamps are not reliable real-world installation dates. Null installer attribution does not prove an application was downloaded or installed by any specific process.
+
+All six observed paths point into the system image rather than the typical user-installed APK location, `/data/app/`. The leading explanation is registration, re-registration or activation of preloaded packages during boot or firmware maintenance. A deliberate reboot to install promotional apps is **not established**. Launcher shortcuts and installed packages must be distinguished.
+
+## Reboot mechanisms
+
+The package dump confirms a registered `com.zte.powersavemode.ACTION_AUTO_RESTART_FIRED` receiver and a non-exported `ScheduledRestartActivity`. The latter cannot be launched from the ordinary ADB shell UID. This proves a scheduled-restart feature exists, not that it triggered either reboot.
+
+Earlier local bytecode analysis reported a ZDM maintenance window of 02:00–05:00 and a daemon reboot path specifying `userrequested`. It also identified the candidate preference keys `auto_install` and `need_do_transform_reboot`. These are working leads pending reproducible method-level review against the extracted APKs; no vendor source is redistributed.
+
+## Next steps
+
+1. Capture build fingerprint, incremental version, boot reason and package metadata before and after the next reboot.
+2. Determine whether package version codes, APK paths and per-user installation/enabled state changed.
+3. Inspect the daemon, firmware updater and power-management APKs locally to reproduce the reboot call chain and determine when maintenance flags are cleared.
+4. Investigate AppHub, Game Center, the Meta installer/app manager/services and launcher promotional shortcuts, separating observed behaviour from hypotheses.
+5. Establish any actual outbound data transfers or unsolicited installation behaviour using controlled, device-owner-authorised observation. Package names and permission lists alone are not evidence of telemetry.
+
+Keep OTA support intact during evidence collection. No disabling of system components is required for this investigation.
+
+## Evidence boundary
+
+The package table is transcribed from observed ADB `pm list packages -i` and `dumpsys package` output. Earlier bug-report and static-analysis results are identified as such because the original raw evidence is not published here. No claim is made that bloatware caused the reboot, that any specific remote server instructed the device, or that personal information was transmitted.

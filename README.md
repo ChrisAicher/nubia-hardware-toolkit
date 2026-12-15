@@ -49,6 +49,10 @@ Effect tests include flashing and strobe presets. The `X_` prefix marks effects 
 
 The `tools/led-preview.sh` script is a development-only reference test. It uses ADB explicitly and is not intended as the runtime architecture of the application.
 
+## Related firmware research
+
+- [Firmware, reboot and preload investigation](docs/firmware/README.md) (separate from the hardware-controller implementation).
+
 ## Development principles
 
 Prefer public Android APIs where possible. Test direct vendor Binder access under an ordinary application UID before considering a one-time permission grant or an optional Shizuku backend. Detect unsupported firmware and report access failures rather than silently falling back to privileged commands. No root requirement, internet dependency, or always-running ADB connection is intended for the final application.

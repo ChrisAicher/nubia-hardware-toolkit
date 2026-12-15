@@ -15,3 +15,5 @@ local.properties
 *.jks
 *.keystore
 .env
+firmware-evidence/
+**/firmware-evidence/
