@@ -21,6 +21,42 @@ The first three timestamps match the post-reboot period closely. AppHub and Game
 
 All six observed paths point into the system image rather than the typical user-installed APK location, `/data/app/`. The leading explanation is registration, re-registration or activation of preloaded packages during boot or firmware maintenance. A deliberate reboot to install promotional apps is **not established**. Launcher shortcuts and installed packages must be distinguished.
 
+## Full registration timestamp clusters
+
+A subsequent unfiltered package dump identified 15 packages with recorded first-install timestamps in the two post-reboot periods. Times below are local device times.
+
+| Package | First-install timestamp |
+|---|---|
+| `com.android.uwb.resources.unisoc.overlay.m3le` | 14 Dec 02:02:45 |
+| `com.google.android.overlay.devicelockcontroller` | 14 Dec 02:02:45 |
+| `com.zte.datasaver` | 14 Dec 02:02:46 |
+| `com.zte.fastpair` | 14 Dec 02:02:46 |
+| `com.microsoftsdk.crossdeviceservicebroker` | 14 Dec 02:02:46 |
+| `com.android.apps.tag` | 14 Dec 02:02:46 |
+| `com.facebook.appmanager` | 14 Dec 02:02:46 |
+| `com.google.android.devicelockcontroller` | 14 Dec 02:02:47 |
+| `com.google.android.trichromelibrary_792213733` | 14 Dec 02:02:47 |
+| `com.zte.gamecenter` | 15 Dec 02:02:09 |
+| `com.zte.devicemanager.client` | 15 Dec 02:02:09 |
+| `com.zte.zapphub` | 15 Dec 02:02:09 |
+| `com.zte.as.music` | 15 Dec 02:02:10 |
+| `com.instagram.android` | 15 Dec 02:02:10 |
+| `com.zte.wrapper.link.app.sg_vdms_th` | 15 Dec 02:02:10 |
+
+These are nine and six packages respectively, not necessarily fifteen new installations. Android 16 AOSP's [ScanPackageUtils](https://android.googlesource.com/platform/frameworks/base/+/android16-release/services/core/java/com/android/server/pm/ScanPackageUtils.java) includes first-install timestamp assignment during package scanning. The exact vendor mechanism remains unconfirmed.
+
+## Firmware comparison
+
+The build fingerprint recorded after the 14 December OTA matches the 15 December reading:
+
+```
+nubia/P830F01/P830F01:16/BP2A.250605.031.A3/20261026.225106:user/release-keys
+```
+
+The 15 December active slot is `_b`, and the reported boot reason is `reboot,userrequested`. The VBMeta digest is `10d35524ded4938053e53a1a90b428507fbc49b948fcfe65f4f430241abd9ee3`. Vendor and ODM partitions report Android 15 build identifiers with incremental `20261026.225107`; the system reports Android 16 with incremental `20261026.225106`.
+
+No change in reported system firmware version between the two observations was detected. There is no previous slot or VBMeta digest available for comparison, so an identical firmware image cannot be conclusively established. The different package timestamp clusters warrant investigation of post-update maintenance, package scanning and activation, but do not establish deliberate rebooting to promote apps.
+
 ## Reboot mechanisms
 
 The package dump confirms a registered `com.zte.powersavemode.ACTION_AUTO_RESTART_FIRED` receiver and a non-exported `ScheduledRestartActivity`. The latter cannot be launched from the ordinary ADB shell UID. This proves a scheduled-restart feature exists, not that it triggered either reboot.
