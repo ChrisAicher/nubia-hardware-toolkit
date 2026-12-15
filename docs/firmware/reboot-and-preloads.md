@@ -63,6 +63,20 @@ The package dump confirms a registered `com.zte.powersavemode.ACTION_AUTO_RESTAR
 
 Earlier local bytecode analysis reported a ZDM maintenance window of 02:00–05:00 and a daemon reboot path specifying `userrequested`. It also identified the candidate preference keys `auto_install` and `need_do_transform_reboot`. These are working leads pending reproducible method-level review against the extracted APKs; no vendor source is redistributed.
 
+## Decompiled daemon verification
+
+The locally inspected JADX archive for `com.zte.zdmdaemon` (version 13.8.2607201620, code 139) confirms the following method-level findings:
+
+- `ZdmDaemon.handleCommand(Intent)` dispatches the REBOOT operation to its no-argument `reboot()` method.
+- That method invokes Android PowerManager.reboot with reason `userrequested` on ordinary devices and `fota_upgrade_reboot` on devices with the `ZTE_KIDPHONE_ENABLE` feature enabled.
+- `ZteConfig.isKidPhone()` checks the vendor Feature API with a false default.
+- On boot completion, the daemon starts the ZDM updater service.
+- The manifest declares the system shared UID and REBOOT permission. Access to the daemon service is protected by the vendor recovery-reboot permission.
+
+This confirms how the daemon can generate the recorded reboot reason without manual user interaction. It does not identify which upstream component requested the reboot, or why.
+
+The PowerSaveMode archive (version 16.0.010.000.2610210947) confirms the scheduled-restart activity, receiver and action in its manifest. Its JADX run failed with a Java heap exhaustion at approximately 80% progress, so missing Java classes cannot be interpreted as absent functionality. The daemon archive is also marked partial (JADX exit code 3, one reported error), although the relevant reboot methods are present. The main updater APK still requires a successful decompilation before the upstream scheduling logic can be independently verified.
+
 ## Next steps
 
 1. Capture build fingerprint, incremental version, boot reason and package metadata before and after the next reboot.
