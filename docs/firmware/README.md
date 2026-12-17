@@ -6,6 +6,8 @@ Independent, read-only investigation of the Nubia Z2571N running Android 16. Thi
 
 - [Overnight reboots and preloaded applications](reboot-and-preloads.md)
 
+- [Preload static review and debloating considerations](preload-static-review.md)
+
 ## Reproduction
 
 Run `python tools/firmware_snapshot.py --serial SERIAL` from Termux or a computer with ADB installed and a connected device. Use `adb devices` to identify the serial. The collector records selected build/boot properties, package paths, installer attribution and package timestamps, plus matching alarm entries. Each snapshot is saved locally as JSON in `firmware-evidence/`.
