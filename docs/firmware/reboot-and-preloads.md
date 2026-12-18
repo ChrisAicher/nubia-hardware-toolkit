@@ -2,6 +2,13 @@
 
 Device: Nubia Z2571N (Android 16). Observation dates: 14–15 December 2026.
 
+## New evidence: 18 December 2026
+
+A later reboot-context capture found an additional unexpected reboot classified as `reboot,userrequested`, without a kernel panic, watchdog reset, modem failure or fatal `gpsd` entry in the available context. The detailed evidence is published in [unexpected-reboot-2026-12-18.md](unexpected-reboot-2026-12-18.md).
+
+This confirms an unexpected-reboot firmware bug report, but does not yet identify the component that requested the reboot. The `gpsd` service configuration and GNSS device permissions were present in the capture; no causal link to the reboot was established.
+
+
 ## Observations
 
 Two overnight reboots were reported around 02:01 local time on consecutive days. Android reported `reboot,userrequested`; an OTA-related reboot was also present in boot history. Earlier shutdown-checkpoint analysis attributed reboot requests to `com.zte.zdmdaemon`. That attribution is a prior investigation result, not independently reproduced from a published checkpoint here.
