@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+*.pid
+raw/
+evidence/
+*.apk
+*.dex

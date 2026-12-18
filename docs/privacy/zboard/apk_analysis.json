@@ -1,0 +1,140 @@
+{
+  "207": {
+    "sha256": "7bebfaf8dad61742a96978a8254478925cb536d165bb2157d940c7d9e0b383a7",
+    "bytes": 23331963,
+    "dex_entries": {
+      "assets/audience_network.dex": 3235,
+      "classes.dex": 8620,
+      "classes2.dex": 9196,
+      "classes3.dex": 10305,
+      "classes4.dex": 6666
+    },
+    "defined_classes": 38022,
+    "namespaces": {
+      "com/facebook/ads": 3377,
+      "com/facebook": 3380,
+      "com/anythink": 4591,
+      "com/topon": 0,
+      "com/google/android/gms/ads": 672,
+      "com/google/android/libraries/ads": 0,
+      "ads_mobile_sdk": 0,
+      "com/google/android/gms/internal/ads": 5856,
+      "com/google/ads/mediation": 7,
+      "com/vungle": 742,
+      "com/tramini": 89,
+      "com/google/firebase": 225,
+      "com/squareup/picasso": 78,
+      "com/bytedance": 3393,
+      "com/ss/android": 0,
+      "com/zte": 535,
+      "com/zte/mifavor/miboard": 233,
+      "cn/nubia": 0,
+      "com/applovin": 0,
+      "com/mbridge": 0,
+      "com/appnext": 570,
+      "com/adjust": 0,
+      "com/appsflyer": 0,
+      "com/ironsource": 0,
+      "com/baidu": 0,
+      "com/qq": 0,
+      "com/tencent": 0,
+      "com/kuaishou": 0,
+      "com/umeng": 0,
+      "com/huawei": 0,
+      "com/iab/omid": 371,
+      "com/google/android/gms/measurement": 349,
+      "com/inmobi": 877,
+      "com/pgl": 85,
+      "com/huanju": 51
+    },
+    "sensor_manager_invokes": {
+      "unregisterListener": 9,
+      "getDefaultSensor": 11,
+      "registerListener": 11,
+      "getRotationMatrix": 2,
+      "getOrientation": 2,
+      "getRotationMatrixFromVector": 1,
+      "remapCoordinateSystem": 3
+    },
+    "selected_entries": {
+      "assets/audience_network.dex": {
+        "bytes": 5017908,
+        "sha256": "07fef7ea41d84ccf44ef2e2a6de8d23e3d3dd5920c87979a1d501a9cb6272496"
+      }
+    },
+    "sdk_versions": {
+      "firebase-analytics.properties": "20.1.2",
+      "play-services-ads-api.properties": "24.4.0",
+      "play-services-ads-identifier.properties": "18.2.0",
+      "play-services-ads.properties": "24.4.0",
+      "user-messaging-platform.properties": "3.2.0"
+    }
+  },
+  "212": {
+    "sha256": "04725735c663e1ca913cbf29baceab5a1ce41af7de4de391924beb60f3bf734a",
+    "bytes": 16939943,
+    "dex_entries": {
+      "classes.dex": 11347,
+      "classes2.dex": 9254,
+      "classes3.dex": 6967,
+      "classes4.dex": 1500
+    },
+    "defined_classes": 29068,
+    "namespaces": {
+      "com/facebook/ads": 0,
+      "com/facebook": 0,
+      "com/anythink": 0,
+      "com/topon": 0,
+      "com/google/android/gms/ads": 99,
+      "com/google/android/libraries/ads": 223,
+      "ads_mobile_sdk": 4570,
+      "com/google/android/gms/internal/ads": 0,
+      "com/google/ads/mediation": 37,
+      "com/vungle": 0,
+      "com/tramini": 0,
+      "com/google/firebase": 327,
+      "com/squareup/picasso": 0,
+      "com/bytedance": 3374,
+      "com/ss/android": 0,
+      "com/zte": 663,
+      "com/zte/mifavor/miboard": 337,
+      "cn/nubia": 52,
+      "com/applovin": 0,
+      "com/mbridge": 0,
+      "com/appnext": 0,
+      "com/adjust": 0,
+      "com/appsflyer": 0,
+      "com/ironsource": 0,
+      "com/baidu": 0,
+      "com/qq": 0,
+      "com/tencent": 0,
+      "com/kuaishou": 0,
+      "com/umeng": 0,
+      "com/huawei": 0,
+      "com/iab/omid": 89,
+      "com/google/android/gms/measurement": 399,
+      "com/inmobi": 0,
+      "com/pgl": 84,
+      "com/huanju": 60
+    },
+    "sensor_manager_invokes": {
+      "unregisterListener": 4,
+      "getDefaultSensor": 6,
+      "registerListener": 6,
+      "getRotationMatrix": 2,
+      "getOrientation": 2
+    },
+    "selected_entries": {
+      "res/vd.json": {
+        "bytes": 625,
+        "sha256": "0b6601e4976a4f682171e003b90a5106c65eec360e667c3eb0d8daab2906a55e"
+      }
+    },
+    "sdk_versions": {
+      "firebase-analytics.properties": "21.5.1",
+      "play-services-ads-identifier.properties": "18.2.0",
+      "user-messaging-platform.properties": "4.0.0",
+      "ads-mobile-sdk.properties": "1.2.0"
+    }
+  }
+}

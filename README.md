@@ -52,6 +52,7 @@ The `tools/led-preview.sh` script is a development-only reference test. It uses 
 ## Related firmware research
 
 - [Firmware, reboot and preload investigation](docs/firmware/README.md) (separate from the hardware-controller implementation).
+- [ZBoard sensor registrations and v207/v212 privacy investigation](docs/privacy/zboard/README.md) (hash-verified binary comparison, redacted runtime evidence and reproduction tools).
 
 ## Development principles
 

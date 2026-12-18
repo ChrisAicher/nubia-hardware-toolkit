@@ -1,0 +1,15 @@
+{
+  "MONITOR STARTED": 1,
+  "CHANGE DETECTED": 12,
+  "connection_access_false": 24,
+  "history_rows": 1151,
+  "heartbeats": 208,
+  "EXPERIMENT ENDED": 1,
+  "distinct_history_rows": 102,
+  "distinct_rows_by_action_sensor": {
+    "+ acc_icm42607": 26,
+    "+ gyro_icm42607": 26,
+    "- acc_icm42607": 25,
+    "- gyro_icm42607": 25
+  }
+}
